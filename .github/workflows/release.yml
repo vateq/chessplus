@@ -1,0 +1,21 @@
+# Pushing a tag such as v1.8.0 publishes a release with extension.zip
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches the manifest
+        run: test "v$(jq -r .version extension/manifest.json)" = "$GITHUB_REF_NAME"
+      - name: Pack
+        run: cd extension && zip -r ../extension.zip .
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" extension.zip --title "Szachy Plus ${GITHUB_REF_NAME#v}" --notes "Pobierz **extension.zip**, rozpakuj do osobnego folderu i wskaż ten folder w \`brave://extensions\` → **Załaduj rozpakowane** (wymaga trybu dewelopera)."
