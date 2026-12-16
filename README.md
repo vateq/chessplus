@@ -5,7 +5,7 @@ Rozszerzenie do Brave/Chrome dla Chess.com: boks gracza, peak i przyrost elo prz
 Nieoficjalny projekt, niezwiązany z Chess.com. W trakcie gry nie podpowiada ruchów: silnik rusza dopiero po zakończonej partii.
 
 ## Instalacja
-1. Pobierz [extension.zip](https://github.com/vateq/chessplus/releases/latest/download/extension.zip) i rozpakuj do osobnego folderu.
+1. Pobierz [extension.zip](https://github.com/vateq/chessplus/raw/main/extension.zip) i rozpakuj do osobnego folderu.
 1. Otwórz `brave://extensions` i włącz **Tryb dewelopera** (prawy górny róg).
 1. Kliknij **Załaduj rozpakowane** i wskaż rozpakowany folder (ten, w którym jest `manifest.json`).
 1. Odśwież kartę z Chess.com. Ustawienia są pod ikoną rozszerzenia.
@@ -28,6 +28,7 @@ Dla niższych rankingów krzywa jest założeniem, a reguła „Podchwytliwy” 
 `npm install && npm run build && npm test`
 
 Gotowy `extension/vendor/reporter.js` powstaje z folderu `reporter`.
+Paczka do pobrania: `git archive --format=zip -o extension.zip HEAD:extension`.
 
 ## Licencja
 GPL-3.0, pełny tekst w pliku `LICENSE`.
