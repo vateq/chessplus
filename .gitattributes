@@ -1,0 +1,4 @@
+* text=auto eol=lf
+extension/vendor/** -text
+*.wasm binary
+*.png binary

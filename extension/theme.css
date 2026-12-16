@@ -1,0 +1,37 @@
+/* Board, pieces and page background are the player's own choice and stay untouched. */
+.sidebar-component { border-radius: 14px !important; }
+.clock-component, .player-avatar img { border-radius: 9px !important; }
+.game-over-modal-shell-container { border-radius: 16px !important; }
+
+/* Player box: drawn behind the bar, so the page's own measurements do not change */
+.player-component[data-sp-box] { isolation: isolate; }
+.player-component[data-sp-box]::before { content: ""; position: absolute; inset: -6px -8px; z-index: -1; border-radius: 14px; background: linear-gradient(#54514d, #413f3b); box-shadow: 0 10px 22px -6px #000c, 0 2px 5px #0007, inset 0 1px #ffffff24, inset 0 0 0 1px #ffffff0d; }
+[data-sp-peak]::after { content: attr(data-sp-peak); margin-left: 5px; font-weight: 600; color: #c9c7c4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sp-bar { position: absolute; top: 50%; transform: translateY(-50%); font: 15px/18px system-ui, "Segoe UI", sans-serif; color: #fff; font-variant-numeric: tabular-nums; }
+.sp-bar > div { display: flex; flex-wrap: wrap; gap: 8px 5px; height: 40px; overflow: hidden; }
+.sp-item { flex: none; display: flex; flex-direction: column; justify-content: center; align-items: center; box-sizing: border-box; height: 40px; min-width: 46px; padding: 0 7px; border-radius: 9px; background: #0000003d; box-shadow: inset 0 1px 2px #0004; white-space: nowrap; cursor: help; }
+.sp-label { font-size: 11px; line-height: 13px; color: #c3c1bd; }
+.sp-bar b { font-weight: 800; }
+.sp-bar > .sp-error { align-items: center; font-size: 13px; color: #c3c1bd; }
+.sp-bar .sp-up { color: #8fd06a; } .sp-bar .sp-down { color: #ff9285; }
+/* The page's "Game Review" and ours share one row */
+.sp-split { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.sp-split > * { grid-column: 1 / -1; }
+.sp-split > .sp-half, .sp-split > .sp-yellow { grid-column: auto; width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+.sp-split > .sp-half { padding-left: 6px !important; padding-right: 6px !important; }
+.sp-half, .sp-half * { font-size: 16px !important; line-height: 1.15 !important; white-space: normal !important; }
+.sp-half svg, .sp-half [class*="icon"] { width: 20px !important; height: 20px !important; }
+.sp-yellow { box-sizing: border-box; padding: 8px 6px 11px; border: 0; border-radius: 10px; cursor: pointer; font: 800 16px/1.15 "Chess Sans", system-ui, sans-serif; background: #f2be1f; color: #2b2204; box-shadow: inset 0 -4px #0003, inset 0 1px #fff5; }
+.sp-yellow:hover { background: #ffd040; }
+.sp-yellow:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* ID-free but stronger than the page's own rule */
+.game-over-modal-shell-buttons.sp-split { box-sizing: border-box; width: 100%; padding-left: 16px !important; padding-right: 16px !important; }
+/* Layers under the pieces: above the board picture, below everything else in it */
+wc-chess-board:has(> .sp-names), wc-chess-board:has(> .sp-overlay) { isolation: isolate; }
+wc-chess-board[data-sp-marked] .highlight { opacity: 0 !important; }
+.sp-names { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; font: 800 44px system-ui, "Segoe UI", sans-serif; text-anchor: middle; user-select: none; }
+.sp-names .on-dark { fill: #fff; opacity: .2; } .sp-names .on-light { fill: #000; opacity: .13; }
+.sp-names .black-side, .flipped > .sp-names .white-side { display: none; }
+.flipped > .sp-names .black-side { display: inline; }
+.sp-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; overflow: visible; }
+.sp-overlay.sp-under { z-index: -2; }

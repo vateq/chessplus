@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Szachy Plus",
+  "version": "1.8.0",
+  "description": "Ładniejszy Chess.com, peak i przyrost elo przy graczach oraz darmowy przegląd partii na własnym Stockfishu.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "offscreen"],
+  "host_permissions": ["https://api.chess.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "Szachy Plus" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" },
+  "content_scripts": [
+    { "matches": ["https://www.chess.com/*"], "css": ["theme.css"], "js": ["settings.js"], "run_at": "document_start" },
+    { "matches": ["https://www.chess.com/*"], "js": ["bridge.js"], "world": "MAIN", "run_at": "document_idle" },
+    { "matches": ["https://www.chess.com/*"], "js": ["kinds.js", "content.js"], "run_at": "document_idle" }
+  ],
+  "web_accessible_resources": [{ "resources": ["panel.css"], "matches": ["https://www.chess.com/*"] }]
+}
