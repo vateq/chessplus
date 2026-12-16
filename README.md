@@ -7,7 +7,7 @@ Nieoficjalny projekt, niezwiązany z Chess.com. W trakcie gry nie podpowiada ruc
 ## Instalacja
 1. Kliknij **Code → Download ZIP** i rozpakuj plik.
 1. Otwórz `brave://extensions` i włącz **Tryb dewelopera** (prawy górny róg).
-1. Kliknij **Załaduj rozpakowane** i wskaż folder `extension` (nie cały `szachy-plus`).
+1. Kliknij **Załaduj rozpakowane** i wskaż folder `extension` (nie cały `chessplus-main`).
 1. Odśwież kartę z Chess.com. Ustawienia są pod ikoną rozszerzenia.
 
 Folderu nie można potem usunąć ani przenieść, bo Brave czyta wtyczkę prosto z niego.
